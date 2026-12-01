@@ -47,3 +47,11 @@ Así trabajan las automatizaciones reales: **los datos, el diseño y el código 
 4. **`llenar_plantilla()`**: reemplaza cada `{{campo}}` por el dato de la persona.
 5. **`generar()`**: lee el CSV, crea un certificado por persona y la página índice, y mide cuánto se demoró.
 6. **`if __name__ == "__main__":`**: lo que se ejecuta cuando corres `python generar_certificados.py`.
+
+## Qué más automatizaríamos?
+
+## Correcciones y mejoras
+* **Nombres de archivo con caracteres especiales (`fix`):** Al generar cada certificado, se limpian caracteres que no son válidos en nombres de archivos (como `/`, `\`, `:`, `*`, `?`, `"`, `<`, `>`, `|`) y se asegura la extensión `.html`, conservando intacto el nombre original del participante dentro del contenido del certificado.
+
+## ¿Qué más automatizaríamos?
+* Exportar automáticamente todos los certificados generados a PDF desde el script para no tener que abrir e imprimir cada uno manualmente desde el navegador.
