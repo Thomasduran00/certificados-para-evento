@@ -43,7 +43,10 @@ Así trabajan las automatizaciones reales: **los datos, el diseño y el código 
 
 1. **Configuración** (arriba): de dónde se leen los datos y la plantilla, y dónde se guardan los certificados.
 2. **`fecha_bonita()`**: escribe la fecha de hoy en español.
-3. **`nombre_de_archivo()`**: convierte el nombre de la persona en un nombre de archivo.
+3. 3. **`nombre_de_archivo()` y `sanitizar_nombre_archivo()`**: convierten el nombre de la persona en un nombre de archivo válido (limpiando caracteres como `/`, `\`, `:`, etc.) sin modificar el nombre que va dentro del certificado.
+
+Para probar nombres con caracteres especiales (como `Kevin Ospina / K-Dev`), inclúyelos en `participantes.csv` y ejecuta el script: se generará el archivo con nombre limpio y el certificado mostrará el nombre completo.
+
 4. **`llenar_plantilla()`**: reemplaza cada `{{campo}}` por el dato de la persona.
 5. **`generar()`**: lee el CSV, crea un certificado por persona y la página índice, y mide cuánto se demoró.
 6. **`if __name__ == "__main__":`**: lo que se ejecuta cuando corres `python generar_certificados.py plantilla.html y certificado.css`.
