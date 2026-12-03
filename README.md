@@ -47,3 +47,6 @@ Así trabajan las automatizaciones reales: **los datos, el diseño y el código 
 4. **`llenar_plantilla()`**: reemplaza cada `{{campo}}` por el dato de la persona.
 5. **`generar()`**: lee el CSV, crea un certificado por persona y la página índice, y mide cuánto se demoró.
 6. **`if __name__ == "__main__":`**: lo que se ejecuta cuando corres `python generar_certificados.py`.
+
+## Evento personalizado
+* **Cambio de temática y participantes (`feat`):** Se actualizó `plantilla.html` con el nuevo evento (**Torneo Gamer Itagüí 2026**) y se cargaron 16 participantes con sus roles, equipos y juegos/proyectos en `participantes.csv`.
