@@ -46,4 +46,5 @@ Así trabajan las automatizaciones reales: **los datos, el diseño y el código 
 3. **`nombre_de_archivo()`**: convierte el nombre de la persona en un nombre de archivo.
 4. **`llenar_plantilla()`**: reemplaza cada `{{campo}}` por el dato de la persona.
 5. **`generar()`**: lee el CSV, crea un certificado por persona y la página índice, y mide cuánto se demoró.
-6. **`if __name__ == "__main__":`**: lo que se ejecuta cuando corres `python generar_certificados.py`.
+6. **`if __name__ == "__main__":`**: lo que se ejecuta cuando corres `python generar_certificados.py plantilla.html y certificado.css`.
+
