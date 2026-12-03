@@ -16,6 +16,7 @@ No hay que instalar nada: solo usa módulos que ya vienen con Python.
 
 from pathlib import Path    # Para trabajar con carpetas y archivos
 import csv                  # Para leer el archivo de participantes
+import re                   # Para limpiar caracteres no válidos en nombres de archivo
 import webbrowser           # Para abrir el resultado en el navegador
 import time                 # Para medir cuánto se demora
 from datetime import date   # Para poner la fecha de hoy en el certificado
@@ -42,6 +43,14 @@ def nombre_de_archivo(nombre):
     return nombre.replace(" ", "_") + ".html"
 
 
+def sanitizar_nombre_archivo(nombre: str) -> str:
+    """Limpia caracteres inválidos para nombres de archivo sin alterar el certificado."""
+    limpio = re.sub(r'[\\/:*?"<>|]', "-", nombre)
+    limpio = re.sub(r"\s+", "_", limpio).strip("_- ")
+    base = limpio or "certificado"
+    return f"{base}.html"
+
+
 def llenar_plantilla(plantilla, persona):
     """Reemplaza cada {{campo}} de la plantilla por el dato de la persona."""
     texto = plantilla
@@ -63,12 +72,12 @@ def generar():
     # 2. Crear un certificado por persona
     enlaces = []
     for persona in participantes:
-        archivo = CARPETA_SALIDA / nombre_de_archivo(persona["nombre"])
+        archivo = CARPETA_SALIDA / sanitizar_nombre_archivo(persona["nombre"])
         archivo.write_text(llenar_plantilla(plantilla, persona), encoding="utf-8")
         enlaces.append(f'<li><a href="{archivo.name}">{persona["nombre"]}</a> · {persona["rol"]}</li>')
         print(f"  Certificado de {persona['nombre']}")
 
-    # 3. Crear una página índice con el enlace a cada certificado con el enlace a cada certificado
+    # 3. Crear una página índice con el enlace a cada certificado
     indice = CARPETA_SALIDA / "index.html"
     indice.write_text(
         "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Certificados</title></head>"
