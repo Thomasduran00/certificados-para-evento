@@ -20,6 +20,14 @@ import webbrowser           # Para abrir el resultado en el navegador
 import time                 # Para medir cuánto se demora
 from datetime import date   # Para poner la fecha de hoy en el certificado
 
+import re
+
+def sanitizar_nombre_archivo(nombre: str) -> str:
+    limpio = re.sub(r'[\\/:*?"<>|]', "-", nombre)
+    limpio = re.sub(r"\s+", "_", limpio).strip("_- ")
+    base = limpio or "certificado"
+    return f"{base}.html"
+
 # ------------------------------------------------------------------
 # CONFIGURACIÓN: de dónde leer y dónde guardar
 # ------------------------------------------------------------------
@@ -63,7 +71,7 @@ def generar():
     # 2. Crear un certificado por persona
     enlaces = []
     for persona in participantes:
-        archivo = CARPETA_SALIDA / nombre_de_archivo(persona["nombre"])
+        archivo = CARPETA_SALIDA / sanitizar_nombre_archivo(persona["nombre"])
         archivo.write_text(llenar_plantilla(plantilla, persona), encoding="utf-8")
         enlaces.append(f'<li><a href="{archivo.name}">{persona["nombre"]}</a> · {persona["rol"]}</li>')
         print(f"  Certificado de {persona['nombre']}")
